@@ -7,15 +7,17 @@ import { tooltip } from '../../actions';
 import { favourite, recent, loadStations, selectStation, selectView, currentStation, selectedView, play, toggleFavourite } from '../../stores/radio';
 import { activeRecordings } from '../../stores/recordings';
 
-import RadioItem from './RadioItem.svelte';
-import RecordingItem from './RecordingItem.svelte';
 import List from '../ui/ListFlex.svelte';
+
+import RadioItem from './radio/RadioItem.svelte';
+import RecordingItem from './radio/RecordingItem.svelte';
 
 onMount(() => loadStations());
 
 </script>
 
-<div class="group/item item {$selectedView == 'stations' ? 'selected' : 'notselected'}"
+<div class="group/item item"
+	class:selected={$selectedView == 'stations'}
 	on:click={() => selectView('stations')}
 >
 	<div class="icon">
@@ -27,7 +29,8 @@ onMount(() => loadStations());
 </div>
 
 {#if __PLATFORM__ === 'desktop'}
-	<div class="group/item item {$selectedView == 'recordings' ? 'selected' : 'notselected'}"
+	<div class="group/item item"
+		class:selected={$selectedView == 'recordings'}
 		on:click={() => selectView('recordings')}
 	>
 		<div class="icon">
@@ -99,33 +102,3 @@ onMount(() => loadStations());
 		</button>
 	{/snippet}
 </List>
-
-<style>
-
-@reference "../../assets/main.css";
-
-.item {
-	@apply flex items-center gap-2 mb-2 rounded-md transition-all select-none cursor-pointer;
-}
-
-.item.notselected {
-	@apply hover:bg-pulse-white/5;
-}
-
-.item.selected {
-	@apply bg-pulse-white/10 border-pulse-accent border-l-2;
-}
-
-.item > .icon {
-	@apply flex justify-center items-center w-12 h-12 rounded flex-shrink-0 bg-gradient-to-br from-white/5 to-transparent;
-}
-
-.item > .icon > i {
-	@apply text-[20px];
-}
-
-.item > h2 {
-	@apply font-semibold text-pulse-white/60 group-hover/item:text-pulse-white;
-}
-
-</style>

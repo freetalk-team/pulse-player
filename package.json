@@ -35,7 +35,7 @@
     "format": "prettier --plugin prettier-plugin-svelte --write .",
     "lint": "eslint --cache .",
     "start": "electron-vite preview",
-    "dev": "electron-vite dev -- --no-sandbox --ozone-platform=x11",
+    "dev": "electron-vite dev -- --no-sandbox",
     "debug": "RUST_BACKTRACE=full DEBUG_WORKER=1 electron-vite dev --remote-debugging-port=9222 -- --no-sandbox --dev",
     "server": "electron-vite dev -- headless",
     "build": "electron-vite build",

@@ -2,12 +2,12 @@
 
 import { onMount } from 'svelte';
 
-import { tooltip } from '../../actions.js';
+import { tooltip } from '../../../actions.js';
 
-import { selectAlbum, selectedAlbum } from '../../stores/player';
-import { top as albums, loadAlbums, playAlbum, deleteAlbum  } from '../../stores/albums';
+import { selectAlbum, selectedAlbum } from '../../../stores/player';
+import { top as albums, loadAlbums, playAlbum, deleteAlbum  } from '../../../stores/albums';
 
-import ListFlex from '../ui/ListFlex.svelte';
+import ListFlex from '../../ui/ListFlex.svelte';
 import AlbumItem from './AlbumItem.svelte';
 
 onMount(() => {

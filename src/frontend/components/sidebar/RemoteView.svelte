@@ -4,9 +4,10 @@ import { onMount } from 'svelte';
 
 import { remotes, loadRemotePlayers, selectRemote, currentRemote, unread } from '../../stores/remote';
 
-import RemoteItem from './RemoteItem.svelte';
 import List from '../ui/ListFlex.svelte';
 import Badge from '../ui/BadgeCircle.svelte';
+
+import RemoteItem from './remote/RemoteItem.svelte';
 
 onMount(() => loadRemotePlayers());
 

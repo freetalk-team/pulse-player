@@ -5,13 +5,18 @@ import fs from 'node:fs'
 import { join, parse } from 'node:path'
 
 import { ipcMain, app } from 'electron'
-import Store from 'electron-store'
+import StoreModule from 'electron-store'
 
 import pkg from '../../package.json'
 
 import { isAppImage, installAppImage } from './appimage';
 
+const Store = StoreModule.default || StoreModule;
+
 const isProd = app.isPackaged;
+const enableFeatures = process.argv.includes('--enable-features');
+const dsibaleFeatures = process.argv.includes('--disable-features');
+const firstRun = process.argv.includes('--first-run');
 
 const LICENSE_PUB_KEY = `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAgCEyhuuou7pMmzssdvWNhTRnJHy/3tMmBv+AWXOAHTI=
@@ -116,6 +121,18 @@ class Storage extends Store {
 
 		this.#id = id;
 		this.#registerHandlers();
+
+		if (!isProd) {
+			if (dsibaleFeatures)
+				this.#features.clear();
+			else if (enableFeatures)
+				this.#features = new Set(FEATURES.map(i => i.id));
+
+			if (firstRun) {
+				this.#setup(id);
+				this.#isFirstRun = true;
+			}
+		}
 	}
 
 	registerListener(key, listener) {

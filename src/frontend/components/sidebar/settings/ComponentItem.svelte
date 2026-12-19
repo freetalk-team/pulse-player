@@ -1,8 +1,8 @@
 <script>
 
-import { enableComponent } from "../../stores/components";
+import { enableComponent } from "../../../stores/components";
 
-import ToggleButton from "../ui/controls/ToggleButtonSmall.svelte";
+import ToggleButton from "../../ui/controls/ToggleButtonSmall.svelte";
 
 export let item;
 export let isSelected = false;

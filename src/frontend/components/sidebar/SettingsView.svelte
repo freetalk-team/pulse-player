@@ -1,7 +1,6 @@
 <script>
 
 import { onMount } from 'svelte';
-import { derived } from 'svelte/store';
 
 import { tooltip } from '../../actions';
 
@@ -9,8 +8,9 @@ import { currentSettings } from '../../stores/settings';
 import { albumComponents, trackComponents, loadComponents, loadComponent, selectedComponent, newComponent, deleteComponent } from '../../stores/components';
 
 import ListFlex from '../ui/ListFlex.svelte';
-import ComponentItem from './ComponentItem.svelte';
-import FeaturesItem from './FeaturesItem.svelte';
+
+import ComponentItem from './settings/ComponentItem.svelte';
+import FeaturesItem from './settings/FeaturesItem.svelte';
 
 const settings = [
 	{

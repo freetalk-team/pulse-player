@@ -6,6 +6,7 @@ import Header from './sidebar/Header.svelte';
 import PlayerView from './sidebar/PlayerView.svelte';
 import RemoteView from './sidebar/RemoteView.svelte';
 import RadioView from './sidebar/RadioView.svelte';
+import GameView from './sidebar/GameView.svelte';
 import SettingsView from './sidebar/SettingsView.svelte';
 import Watermark from './sidebar/Watermark.svelte';
 
@@ -42,8 +43,9 @@ function stopResizing() {
 />
 
 <aside 
-	class="bg-pulse-bg relative flex flex-col flex-shrink-0 group overflow-hidden {!isResizing ? 'transition-all duration-500 ease-in-out' : ''}"
-	style="width: {width}px">
+	class="sidebar group {!isResizing ? 'notresizing' : ''}"
+	style="width: {width}px"
+>
 
 	<Watermark />
 	
@@ -53,7 +55,7 @@ function stopResizing() {
 
 	<!-- <Scanner bind:droppedPaths /> -->
 
-	<div class="auto-hide-scrollbar overflow-y-auto p-2 pr-1 flex-grow">
+	<div class="auto-hide-scrollbar p-2 pr-1 flex-grow">
 
 		{#if __PLATFORM__ === 'desktop'}
 			{#if $currentLayout == 'player'}
@@ -62,6 +64,8 @@ function stopResizing() {
 				<RemoteView />
 			{:else if $currentLayout == 'radio'}
 				<RadioView />
+			{:else if $currentLayout == 'game'}
+				<GameView />
 			{:else if $currentLayout == 'settings'}
 				<SettingsView />
 			{/if}

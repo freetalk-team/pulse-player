@@ -1,8 +1,8 @@
 <script>
 
-import { Colors } from "../ui/icons";
+import { Colors } from "../../ui/icons";
 
-import Badge from "../ui/BadgeCircle.svelte";
+import Badge from "../../ui/BadgeCircle.svelte";
 
 export let item;
 export let isSelected = false;

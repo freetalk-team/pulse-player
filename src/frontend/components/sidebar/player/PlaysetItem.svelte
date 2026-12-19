@@ -1,9 +1,9 @@
 <script>
 
-import { icon } from '../ui/icons';
+import { icon } from '../../ui/icons';
 
-import Stat from './Stat.svelte';
-import Rating from './Rating.svelte';
+import Stat from '../Stat.svelte';
+import Rating from '../Rating.svelte';
 
 export let item;
 export let isSelected = false;

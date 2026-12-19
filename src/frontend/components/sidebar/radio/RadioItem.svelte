@@ -2,9 +2,9 @@
 
 import { fade } from 'svelte/transition';
 
-import { formatStationDescriptionHtml } from '../../utils/region';
+import { formatStationDescriptionHtml } from '../../../utils/region';
 
-import Rating from './Rating.svelte';
+import Rating from '../Rating.svelte';
 
 export let item;
 export let isSelected = false;

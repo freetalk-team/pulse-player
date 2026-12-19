@@ -10,6 +10,7 @@ import HomeView from './main/HomeView.svelte';
 import SettingsView from './main/SettingsView.svelte';
 import RemoteView from './main/RemoteView.svelte';
 import RadioView from './main/RadioView.svelte';
+import GameView from './main/GameView.svelte';
 import ShareModal from './main/ShareModal.svelte';
 import Watermark from './main/Watermark.svelte';
 import PremiumLockModal from './PremiumLockModal.svelte';
@@ -40,6 +41,8 @@ import PremiumLockModal from './PremiumLockModal.svelte';
 					<RemoteView />
 				{:else if $currentLayout === 'radio'}
 					<RadioView />
+				{:else if $currentLayout === 'game'}
+					<GameView />
 				{:else if $currentLayout === 'settings'}
 					<SettingsView />
 				{/if}

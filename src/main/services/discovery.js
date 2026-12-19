@@ -1,4 +1,4 @@
-
+import os from 'node:os';
 import { Bonjour } from 'bonjour-service';
 
 import store from '../store';
@@ -172,3 +172,56 @@ class Discovery extends Bonjour {
 }
 
 export default Discovery.instance;
+
+const virtualInterfacePatterns = [
+	/^docker\d*$/,
+	/^br-/,
+	/^veth/,
+	/^virbr\d*$/,
+	/^vmnet/,
+	/^vboxnet/,
+	/^zt/,
+	/^tailscale/,
+	/^wg\d*$/,
+];
+
+function isVirtualInterface(name) {
+	return virtualInterfacePatterns.some((pattern) =>
+		pattern.test(name)
+	);
+}
+
+function getBroadcastAddress(address, netmask) {
+	const ip = address.split('.').map(Number);
+	const mask = netmask.split('.').map(Number);
+
+	return ip
+		.map((octet, i) => (octet & mask[i]) | (~mask[i] & 255))
+		.join('.');
+}
+
+function getLanInterfaces() {
+	const interfaces = os.networkInterfaces();
+	const result = [];
+
+	for (const [name, addresses] of Object.entries(interfaces)) {
+		if (isVirtualInterface(name)) continue;
+
+		for (const info of addresses ?? []) {
+			if (info.family !== 'IPv4') continue;
+			if (info.internal) continue;
+
+			result.push({
+				name,
+				address: info.address,
+				netmask: info.netmask,
+				broadcast: getBroadcastAddress(
+				info.address,
+				info.netmask
+				)
+			});
+		}
+	}
+
+	return result;
+}

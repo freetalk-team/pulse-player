@@ -2,12 +2,12 @@
 
 import { onMount } from 'svelte';
 
-import { tooltip } from '../../actions.js';
+import { tooltip } from '../../../actions.js';
 
-import { selectPlayset, selectedPlayset } from '../../stores/player.js';
-import { top, loadPlaysets, createPlayset, renamePlayset, playPlayset, editPlayset, deletePlayset, addMemberToPlayset } from '../../stores/playsets';
+import { selectPlayset, selectedPlayset } from '../../../stores/player.js';
+import { top, loadPlaysets, createPlayset, renamePlayset, playPlayset, editPlayset, deletePlayset, addMemberToPlayset } from '../../../stores/playsets';
 
-import ListFlex from '../ui/ListFlex.svelte';
+import ListFlex from '../../ui/ListFlex.svelte';
 import PlaysetItem from './PlaysetItem.svelte';
 
 let isCreatingPlayset = false;

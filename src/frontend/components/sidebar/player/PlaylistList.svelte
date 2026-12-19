@@ -2,12 +2,12 @@
 
 import { onMount } from 'svelte';
 
-import { tooltip } from '../../actions.js';
+import { tooltip } from '../../../actions.js';
 
-import { selectPlaylist, selectedPlaylist } from '../../stores/player.js';
-import { top, loadPlaylists, createPlaylist, deletePlaylist, playPlaylist, editPlaylist, renamePlaylist, addTrackToPlaylist } from '../../stores/playlist';
+import { selectPlaylist, selectedPlaylist } from '../../../stores/player.js';
+import { top, loadPlaylists, createPlaylist, deletePlaylist, playPlaylist, editPlaylist, renamePlaylist, addTrackToPlaylist } from '../../../stores/playlist';
 
-import ListFlex from '../ui/ListFlex.svelte';
+import ListFlex from '../../ui/ListFlex.svelte';
 import PlaylistItem from './PlaylistItem.svelte';
 
 let isCreatingPlaylist = false;

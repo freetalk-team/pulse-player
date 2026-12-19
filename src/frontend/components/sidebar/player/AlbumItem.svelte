@@ -1,9 +1,9 @@
 <script>
 
-import { stopPropagation } from '../../actions';
+import { stopPropagation } from '../../../actions';
 
-import Stat from './Stat.svelte';
-import Rating from './Rating.svelte';
+import Stat from '../Stat.svelte';
+import Rating from '../Rating.svelte';
 
 let {
 	item,

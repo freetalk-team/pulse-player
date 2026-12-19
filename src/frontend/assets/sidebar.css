@@ -1,0 +1,28 @@
+
+.sidebar {
+	@apply relative flex flex-col flex-shrink-0 overflow-hidden;
+
+	&.notresizing {
+		@apply transition-all duration-500 ease-in-out;
+	}
+
+	.item {
+		@apply flex items-center gap-2 mb-2 rounded-md transition-all select-none cursor-pointer hover:bg-pulse-white/5;
+
+		&.selected {
+			@apply bg-pulse-white/10 border-pulse-accent border-l-2;
+		}
+
+		.icon {
+			@apply flex justify-center items-center w-12 h-12 rounded flex-shrink-0 bg-gradient-to-br from-white/5 to-transparent;
+
+			i {
+				@apply text-[20px];
+			}
+		}
+
+		h2 {
+			@apply font-semibold text-pulse-white/60 group-hover/item:text-pulse-white;
+		}
+	}
+}

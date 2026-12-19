@@ -1,9 +1,8 @@
 <script>
 
 import { onMount } from "svelte";
-import { fromStore } from "svelte/store";
 
-import { scrollHover, tooltip } from "../../../actions";
+import { tooltip } from "../../../actions";
 import { sleep } from "../../../utils/sleep";
 import { Colors } from "../../ui/icons";
 
@@ -114,9 +113,7 @@ function checkValid(e) {
 		</button>
 	</div>
 
-	<div class="flex-1 overflow-y-auto custom-scroll min-w-0"
-		use:scrollHover
-	>
+	<div class="flex-1 min-w-0 auto-hide-scrollbar">
 		<div class="mx-auto flex min-w-0 max-w-6xl gap-8 p-8">
 
 			<div class="min-w-0 flex-1 flex flex-col gap-6">

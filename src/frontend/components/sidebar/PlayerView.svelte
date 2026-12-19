@@ -3,12 +3,12 @@
 import { albumCount, playlistCount, playsetCount, audioCount, videoCount, trackCount } from '../../stores/library';
 import { selectFilter, selectedFilter } from '../../stores/player';
 
-import FilterItem from './FilterItem.svelte';
-
 import List from '../ui/ListEx.svelte';
-import AlbumList from './AlbumList.svelte';
-import PlaylistList from './PlaylistList.svelte';
-import PlaysetList from './PlaysetList.svelte';
+
+import FilterItem from './player/FilterItem.svelte';
+import AlbumList from './player/AlbumList.svelte';
+import PlaylistList from './player/PlaylistList.svelte';
+import PlaysetList from './player/PlaysetList.svelte';
 
 
 $: showTrackFilter = $audioCount > 0 && $videoCount > 0;

@@ -24,6 +24,11 @@ const Info = {
 		title: 'Online radio',
 		description: 'Listen online radio stations (50K+)'
 	},
+	game: {
+		icon: 'fa-dice',
+		title: 'Games',
+		description: 'Play games'
+	},
 	settings: {
 		icon: 'fa-gear',
 		title: 'Settings',

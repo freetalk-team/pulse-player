@@ -1,6 +1,6 @@
 <script>
 
-import Badge from "../ui/Badge.svelte";
+import Badge from "../../ui/Badge.svelte";
 
 export let item;
 export let isSelected = false;

@@ -46,7 +46,10 @@ function handleChange(name) {
 		{#if $remoteEnabled}
 			<Item name={'remote'} active={$currentLayout === 'remote'} icon={'fa-share-nodes'} notifications={unread} onClick={handleChange} />
 		{/if}
+		<Item name={'game'} active={$currentLayout === 'game'} icon={'fa-dice'} onClick={handleChange} />
+
 		<div class="flex-grow"></div>
+
 		<Item name={'settings'} active={$currentLayout === 'settings'} icon={'fa-gear'} onClick={handleChange} />
 	{/if}
 </nav>

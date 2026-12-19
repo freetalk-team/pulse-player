@@ -1,9 +1,9 @@
 <script>
 
-import { tooltip } from '../../actions';
-import { formatStationDescriptionHtml } from '../../utils/region';
+import { tooltip } from '../../../actions';
+import { formatStationDescriptionHtml } from '../../../utils/region';
 
-import { stopRecording } from '../../stores/recordings';
+import { stopRecording } from '../../../stores/recordings';
 
 import RecordingBadge from './RecordingBadge.svelte';
 
